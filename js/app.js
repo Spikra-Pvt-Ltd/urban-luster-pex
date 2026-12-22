@@ -79,14 +79,17 @@
       last = { data, sha: (await res.json()).content.sha }
       return true
     }
+    // Always hand out copies: the page edits what it gets, and that must never change our record of
+    // what is on GitHub, or a save would compare the edit with itself and skip the upload.
+    const copy = value => JSON.parse(JSON.stringify(value))
     return {
-      async load() { return (await read()).data },
+      async load() { return copy((await read()).data) },
       async save(local, merge) {
         for (let attempt = 0; attempt < 4; attempt++) {
           const current = await read()
-          const merged = merge(current.data, local)
-          if (JSON.stringify(merged) === JSON.stringify(current.data)) return merged
-          if (await write(merged, current.sha)) return merged
+          const merged = merge(copy(current.data), copy(local))
+          if (JSON.stringify(merged) === JSON.stringify(current.data)) return copy(merged)
+          if (await write(copy(merged), current.sha)) return copy(merged)
         }
         throw new Error('Not saved: others were saving at the same moment. Edit again to retry.')
       },
