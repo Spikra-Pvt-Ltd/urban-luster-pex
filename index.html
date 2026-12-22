@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Private</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI',Calibri,Arial,sans-serif;background:#fff;color:#1f2328;font-size:14px}
+button,input{font:inherit}
+.btn{border:1px solid #d0d7de;background:#f6f8fa;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px;font-weight:600}
+#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#lock form{width:100%;max-width:380px}
+#lock h1{font-size:20px;margin-bottom:6px}
+#lock p{color:#656d76;font-size:13.5px;margin-bottom:16px}
+#lock input{width:100%;border:1px solid #d0d7de;border-radius:6px;padding:9px 12px;font-size:14px;margin-bottom:10px}
+#lock .btn{width:100%;padding:9px 12px;background:#1f2328;color:#fff;border-color:#1f2328}
+#lock .btn:disabled{opacity:.6;cursor:wait}
+#lockError{color:#8C1D18;font-size:13px;margin-top:10px;min-height:18px}
+#lockBtn{float:right;margin-top:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="lock" hidden>
+  <form id="lockForm" autocomplete="off">
+    <h1>Private page</h1>
+    <p>Enter the passphrase to continue.</p>
+    <input type="password" id="pass" aria-label="Passphrase" placeholder="Passphrase" autocomplete="current-password" spellcheck="false" autocapitalize="none">
+    <button class="btn" id="unlockBtn" type="submit">Open</button>
+    <div id="lockError" role="alert"></div>
+  </form>
+</div>
+<div id="app" hidden></div>
+<script src="js/vendor/argon2.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
